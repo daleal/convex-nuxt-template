@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "workspaces": {
     "": {
-      "name": "pembroke",
+      "name": "convex-nuxt-template",
       "dependencies": {
         "@adinvadim/convex-vue": "^1.3.0",
         "@clerk/vue": "^1.12.0",
