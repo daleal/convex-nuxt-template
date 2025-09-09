@@ -1,9 +1,8 @@
 import { Webhook } from 'svix';
-
-const WEBHOOKS_SECRET = process.env.CLERK_WEBHOOKS_SECRET ?? '';
+import * as clerk from '~/convex/constants/clerk';
 
 export const verifyClerkWebhook = async (req: Request) => {
-  const webhook = new Webhook(WEBHOOKS_SECRET);
+  const webhook = new Webhook(clerk.WEBHOOKS_SECRET);
 
   try {
     const cloned = req.clone();
