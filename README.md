@@ -112,3 +112,78 @@ The `pages` folder should contain components with the least amount of code in th
 ### GitHub Actions
 
 GitHub Actions come baked-in for PRs and merges to `main`. 2 actions will run: a Linter (already configured), and a TS build.
+
+### Random code examples
+
+#### Backend user validation
+
+You can validate a user exists in the backend by using the `validateUserPresence` helper from `~/convex/utils/auth`. Here is an example:
+
+```ts
+import { v } from 'convex/values';
+import { query } from '~/convex/_generated/server';
+import { validateUserPresence } from '~/convex/utils/auth';
+
+export const someProtectedQuery = query({
+  args: { parameter: v.string() },
+  handler: async (ctx, { parameter }) => {
+    const user = await validateUserPresence(ctx, { validate: { role: 'admin' } });
+    console.log(`User ${user.name} is an admin and the parameter is ${parameter}`);
+  },
+});
+```
+
+The `validateUserPresence` will return the `user` authenticated via Clerk that's calling the query, and will throw an error if the user is authenticated.
+
+#### Frontend query/mutation/action
+
+To use a query/mutation/action, you need to write something like this:
+
+```ts
+import { useConvexMutation } from '@adinvadim/convex-vue';
+import { api } from '~/convex/_generated/api';
+
+export const useBackfillWithSlack = () => {
+  return useConvexMutation(api.resource.addOne, {
+    optimisticUpdate: (ctx, newResource) => {
+      // Optimistically update the UI
+    },
+    onSuccess: () => {
+      // Handle success
+    },
+    onError: (error) => {
+      // Handle error
+    },
+  });
+};
+```
+
+The `optimisticUpdte` runs after starting the mutation, and gets auto-resolved when the mutation settles.
+The `onSuccess` hook runs after the mutation succeeds.
+The `onError` one runs after the mutation fails. If you are `throw`ing custom-made errors with the `convexError` helper defined in [`convex/utils/errors.ts`](convex/utils/errors.ts) (by doing `throw convexError({ code: 'some_code' })`), you can then narrow the error type with the `isConvexError` helper defined in [`domains/errors/utils.ts`](domains/errors/utils.ts) (by checking `if (isConvexError(error)) { /* handle error */ }`). A fully working example could look like this:
+
+```ts
+import { useConvexMutation } from '@adinvadim/convex-vue';
+import { toast } from 'vue-sonner';
+import { api } from '~/convex/_generated/api';
+import { isConvexError } from '~/domains/errors/utils';
+
+export const useBackfillWithSlack = () => {
+  return useConvexMutation(api.resource.addOne, {
+    optimisticUpdate: (ctx, newResource) => {
+      const previousData = ctx.getQuery(api.resource.list, { some: 'param' });
+      ctx.setQuery(api.resource.list, { some: 'param' }, [...previousData, newResource]);
+    },
+    onSuccess: () => {
+      toast.success('Mutation executed successfully', { richColors: true });
+    },
+    onError: (error) => {
+      if (isConvexError(error) && error.data.code === 'some_code') {
+        toast.error('This error was expected', { richColors: true });
+      } else {
+        toast.error('Something went wrong', { richColors: true });
+      }
+    },
+  });
+};
+```
