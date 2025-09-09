@@ -103,6 +103,16 @@ The [`@convex-dev/migrations`](https://www.convex.dev/components/migrations) com
 
 As for the second scenario, this template includes an empty table named `bulkMigrationsHelper` and a singular seed in [`seeds/bulk-migrations-helper.jsonl`](./seeds/bulk-migrations-helper.jsonl) that generates one row on the empty table. It is **VERY IMPORTANT** that this table has one and **only one** row. The [`convex/migrations/000_example_migration/importData.ts`](./convex/migrations/000_example_migration/importData.ts) file in the template shows how to import an arbitrary amount of data. We use this helper row to run the migration code ONCE. For this to work, you need to make sure to have **one and only one** row on **every environment** where you run your migrations. Creating a row by hand on the Convex dashboard is also fine, just make sure there is no less, no more than 1 row for the helper table for this to work.
 
+You can run the migrations via CLI with the following command:
+
+```bash
+bun run convex:migrate
+```
+
+You can also run them by going to the dashboard, entering the `Functions` section of the deployment and running the `migrations/index:all` function manually from there.
+
+In both cases, migrations will only run if they haven't been run before.
+
 ### Structure
 
 There is a very opinionated folder structure regarding the frontend part of the application that makes it easier to scale the app.
