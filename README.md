@@ -197,3 +197,17 @@ export const useSomeRandomMutation = () => {
   });
 };
 ```
+
+## Deployment
+
+Deployment of this code in Netlify or Vercel is simple. First, add the required env variables:
+
+- `CONVEX_DEPLOY_KEY`: A deploy key for the Convex project. Must be generated inside the Convex dashboard.
+- `NUXT_PUBLIC_CONVEX_URL`: The Deployment URL from the Convex project.
+- `NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY`: The publishable key of the Clerk project.
+
+Then, configure the Netlify/Vercel project to run the following build command:
+
+```bash
+bunx convex deploy --cmd "bun run build"
+```
