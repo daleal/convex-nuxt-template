@@ -153,7 +153,7 @@ To use a query/mutation/action, you need to write something like this:
 import { useConvexMutation } from '@adinvadim/convex-vue';
 import { api } from '~/convex/_generated/api';
 
-export const useBackfillWithSlack = () => {
+export const useSomeRandomMutation = () => {
   return useConvexMutation(api.resource.addOne, {
     optimisticUpdate: (ctx, newResource) => {
       // Optimistically update the UI
@@ -178,7 +178,7 @@ import { toast } from 'vue-sonner';
 import { api } from '~/convex/_generated/api';
 import { isConvexError } from '~/domains/errors/utils';
 
-export const useBackfillWithSlack = () => {
+export const useSomeRandomMutation = () => {
   return useConvexMutation(api.resource.addOne, {
     optimisticUpdate: (ctx, newResource) => {
       const previousData = ctx.getQuery(api.resource.list, { some: 'param' });
