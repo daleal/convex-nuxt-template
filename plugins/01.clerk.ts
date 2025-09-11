@@ -1,6 +1,5 @@
 import { clerkPlugin } from '@clerk/vue';
 import { useSetupAuthState } from '~/domains/auth/composables/auth-state';
-import { defineNuxtPlugin, useRuntimeConfig } from '#app';
 
 export default defineNuxtPlugin((nuxtApp) => {
   const config = useRuntimeConfig();

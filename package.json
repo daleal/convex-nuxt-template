@@ -8,7 +8,7 @@
     "convex:migrate": "convex run migrations/index.ts:all",
     "seeds": "sh seeds/run.sh",
     "lint": "eslint .",
-    "components:add": "bunx --bun shadcn-vue@latest add",
+    "components:add": "bunx shadcn-vue@latest add",
     "build": "nuxt build",
     "postinstall": "nuxt prepare"
   },
