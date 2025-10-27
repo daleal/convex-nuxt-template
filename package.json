@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "components:add": "bunx shadcn-vue@latest add",
     "build": "nuxt build",
+    "typecheck": "nuxt typecheck",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
