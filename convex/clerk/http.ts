@@ -1,4 +1,4 @@
-import { z } from 'zod/v4';
+import * as z from 'zod';
 import { httpAction } from '~/convex/_generated/server';
 import { verifyClerkWebhook } from '~/convex/utils/clerk';
 import { internal } from '../_generated/api';
